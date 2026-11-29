@@ -181,6 +181,8 @@ ECART_PROCHE = 0.05  # deux prix à moins de 5 % l'un de l'autre sont « proches
 
 def classer(offres: list[dict], critere: str = "prix") -> list[dict]:
     """Classe les offres selon le critère du client ; à prix proches, la meilleure réputation passe devant."""
+    if not offres:  # aucune offre (par exemple refus pour 3 sinistres responsables) : rien à classer
+        return []
     for o in offres:
         o["departagee"] = False
     if critere == "reputation":
